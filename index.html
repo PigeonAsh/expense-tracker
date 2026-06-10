@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>Expense Tracker</header>
+
+    <main>
+      <!-- Total Balance -->
+      <section>
+        <h2>Total Balance</h2>
+        <p id="totalBalance">$20.00</p>
+      </section>
+
+      <!-- Input Form -->
+      <section>
+        <form>
+          <label for="itemName">Item Name</label>
+          <input type="text" id="itemName" />
+
+          <label for="amount">Amount</label>
+          <input type="number" id="amount" />
+
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Fun">Fun</option>
+          </select>
+
+          <button type="submit" id="addItem">Add Transaction</button>
+        </form>
+      </section>
+
+      <!-- Transaction List -->
+      <section>
+        <h2>Transaction</h2>
+        <ul id="transactionList">
+        </ul>
+      </section>
+
+      <!-- Visual Chart -->
+      <section>
+        <h2>Spending by Category</h2>
+        <canvas id="visualChart"></canvas>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
