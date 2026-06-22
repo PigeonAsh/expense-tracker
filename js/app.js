@@ -10,30 +10,104 @@ const transactionList = document.getElementById("transactionList");
 
 const addItem = document.getElementById("addItem");
 
-const transactionData = [];
+const visualChart = document.getElementById("visualChart");
 
+let transactionData = [];
+
+//Bikin list setelah submit
 function renderTransactions() {
-  transactionList.innerHTML = "";
+  transactionList.innerHTML = ""; //ngosongin list supaya ga dobel
+
+  const totalAmount = transactionData.reduce(function (acc, curr) {
+    return acc + Number(curr.amount);
+  }, 0);
+
+  totalBalance.textContent = `Rp.${totalAmount}`;
+
   transactionData.forEach(function (transaction) {
     const li = document.createElement("li");
-    li.textContent = `${transaction.name} - ${transaction.amount} - ${transaction.category}`;
+
+    li.innerHTML = `${transaction.name} - ${transaction.amount} - ${transaction.category} <button>Delete</button>`;
+
+    const deleteBtn = li.querySelector("button"); //tankep tombol delete di li tadi
+    deleteBtn.addEventListener("click", function () {
+      transactionData = transactionData.filter(function (item) {
+        return item.id !== transaction.id;
+      });
+
+      //JSON.stringify ubah array ke string
+      localStorage.setItem("transaction", JSON.stringify(transactionData)); //simpan data di browser
+
+      renderTransactions();
+    });
 
     transactionList.appendChild(li);
   });
+
+  renderChart();
 }
 
-addItem.addEventListener("click", function () {
+//visual chart
+function renderChart() {
+  const categoryTotal = {};
+
+  transactionData.forEach(function (transaction) {
+    if (categoryTotal[transaction.category] === undefined) {
+      categoryTotal[transaction.category] = 0;
+    }
+    categoryTotal[transaction.category] += Number(transaction.amount);
+  });
+
+  const labels = Object.keys(categoryTotal);
+  const data = Object.values(categoryTotal);
+
+  new Chart(visualChart, {
+    type: "pie",
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          data: data,
+          backgroundColor: ["#FF6384", "#36A2EB", "#FFCE56"],
+        },
+      ],
+    },
+  });
+}
+
+//Setelah pencet submit, data dikirim ke renderTransactions
+addItem.addEventListener("click", function (event) {
+  event.preventDefault(); //cegah perilaku default(resfresh)
   const itemData = itemName.value;
   const amountData = amount.value;
   const categoryData = category.value;
+
+  if (itemData === "" || amountData === "" || categoryData === "") {
+    alert("Data tidak boleh kosong!");
+    return;
+  }
 
   const transaction = {
     name: itemData,
     amount: amountData,
     category: categoryData,
+    id: Date.now(), //dipakai supaya setiap transaksi punya id unik
   };
 
   transactionData.push(transaction);
 
+  //JSON.stringify ubah array ke string
+  localStorage.setItem("transaction", JSON.stringify(transactionData)); //simpan data di browser
+
   renderTransactions();
+
+  itemName.value = "";
+  amount.value = "";
+  category.value = "";
 });
+
+transactionData = JSON.parse(localStorage.getItem("transaction")) || [];
+
+renderTransactions();
+
+renderChart();
