@@ -1,0 +1,76 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f5f5f5;
+  color: #303841;
+  font-family: sans-serif;
+}
+
+header {
+  background-color: #303841;
+  color: white;
+  padding: 10px;
+  text-align: center;
+  font-size: 50px;
+}
+
+main {
+  max-width: 600px;
+  margin: auto;
+}
+
+section {
+  background-color: #ffffff;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+}
+
+#addItem {
+  background-color: #76abae;
+  color: #ffffff;
+  padding: 6px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: block;
+  margin-left: auto;
+  
+}
+
+#addItem:hover {
+  background-color: #5a9296;
+}
+
+input,
+select {
+  padding: 6px;
+  border: 1px solid #303841;
+  border-radius: 5px;
+  width: 100%;
+}
+
+#transactionList li {
+  padding: 6px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+}
+
+#transactionList button {
+  background-color: #ff5722;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 5px;
+  cursor: pointer;
+}
+
+.chart-container {
+  max-width: 400px;
+  margin: auto;
+}

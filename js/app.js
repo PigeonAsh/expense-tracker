@@ -14,6 +14,8 @@ const visualChart = document.getElementById("visualChart");
 
 let transactionData = [];
 
+let chartInstance = null;
+
 //Bikin list setelah submit
 function renderTransactions() {
   transactionList.innerHTML = ""; //ngosongin list supaya ga dobel
@@ -61,7 +63,11 @@ function renderChart() {
   const labels = Object.keys(categoryTotal);
   const data = Object.values(categoryTotal);
 
-  new Chart(visualChart, {
+  if (chartInstance !== null) {
+    chartInstance.destroy();
+  } //ngehapus chart lama supaya ga numpuk dan bisa auto update
+
+  chartInstance = new Chart(visualChart, {
     type: "pie",
     data: {
       labels: labels,
